@@ -75,8 +75,9 @@ document.addEventListener('DOMContentLoaded', () => {
             form.append(fields, trigger, status);
             item.append(form);
             const inputs = [...fields.querySelectorAll('input')];
-            trigger.addEventListener('click', () => {
+            trigger.addEventListener('click', event => {
                 if (!fields.hidden) return;
+                event.preventDefault();
                 fields.hidden = false;
                 inputs.forEach(input => input.disabled = false);
                 trigger.textContent = 'Submit';
