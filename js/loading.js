@@ -58,7 +58,52 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             item.append(logout);
         } else {
-            link('Log in', 'login.html'); link('Sign up', 'signup.html');
+            const form = document.createElement('form');
+            form.className = 'nav-signin';
+            form.method = 'post';
+            const fields = document.createElement('div');
+            fields.className = 'nav-signin-fields';
+            fields.hidden = true;
+            fields.innerHTML = '<input type="email" aria-label="Email" placeholder="Email" autocomplete="off" required disabled><input type="password" aria-label="Password" placeholder="Password" autocomplete="off" required disabled><a href="signup.html">Sign up</a>';
+            const trigger = document.createElement('button');
+            trigger.type = 'button';
+            trigger.textContent = 'Login/Signup';
+            trigger.setAttribute('aria-expanded', 'false');
+            const status = document.createElement('span');
+            status.className = 'nav-signin-status';
+            status.setAttribute('role', 'status');
+            form.append(fields, trigger, status);
+            item.append(form);
+            const inputs = [...fields.querySelectorAll('input')];
+            trigger.addEventListener('click', () => {
+                if (!fields.hidden) return;
+                fields.hidden = false;
+                inputs.forEach(input => input.disabled = false);
+                trigger.textContent = 'Submit';
+                trigger.type = 'submit';
+                trigger.setAttribute('aria-expanded', 'true');
+                status.textContent = 'Demo only. Use fictional credentials.';
+                inputs[0].focus();
+            });
+            form.addEventListener('submit', event => {
+                event.preventDefault();
+                if (fields.hidden || !form.reportValidity()) return;
+                try { localStorage.setItem(key, 'Demo user'); }
+                catch (_) { status.textContent = 'Browser storage unavailable.'; return; }
+                form.reset();
+                location.href = 'index.html';
+            });
+            form.addEventListener('keydown', event => {
+                if (event.key !== 'Escape') return;
+                form.reset();
+                fields.hidden = true;
+                inputs.forEach(input => input.disabled = true);
+                trigger.type = 'button';
+                trigger.textContent = 'Login/Signup';
+                trigger.setAttribute('aria-expanded', 'false');
+                status.textContent = '';
+                trigger.focus();
+            });
         }
     }
     const form = document.querySelector('.auth-form');

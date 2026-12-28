@@ -496,3 +496,14 @@ nav .auth-nav a { padding: .55rem 1rem; border: 1px solid var(--color-orange-dar
 .auth-form button { width: 100%; }
 .auth-card [hidden] { display: none; }
 @media (min-width: 1600px) { .auth-page { width: min(100% - 4rem, 38rem); } .auth-form input, .auth-card button { min-height: 56px; } }
+
+/* Inline navigation sign-in */
+nav .nav-signin { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:.5rem; max-width:100%; }
+nav .nav-signin-fields { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; animation:furmeet-slide-left .25s ease-out; }
+nav .nav-signin-fields[hidden] { display:none; }
+.nav-signin input { min-width:0; width:10rem; max-width:100%; min-height:44px; padding:.6rem .8rem; border:1px solid #b9b1a9; border-radius:.35rem; font:inherit; background:var(--color-white); color:var(--color-black); }
+.nav-signin-status { flex-basis:100%; font-size:.8rem; text-align:right; }
+.nav-signin-status:empty { display:none; }
+@keyframes furmeet-slide-left { from { transform:translateX(1rem); opacity:0; } to { transform:translateX(0); opacity:1; } }
+@media(max-width:900px) { nav .auth-nav { max-width:100%; } nav .nav-signin-fields { flex:1 1 100%; } .nav-signin input { flex:1 1 10rem; } }
+@media(prefers-reduced-motion:reduce) { nav .nav-signin-fields { animation:none; } }
