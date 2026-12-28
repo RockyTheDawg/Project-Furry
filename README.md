@@ -24,3 +24,8 @@ Keep changes focused on FurMeet testing. Unapproved, unrelated changes will be d
 
 
 Navigation sign-in is a demo: use a fictional email and password. No credentials are stored or transmitted; only a generic demo session marker is saved. Escape closes the inline form.
+
+
+## Migrating from WayPoint
+
+The root sw.js is a temporary retirement worker, not an application dependency. It removes old WayPoint caches and unregisters itself. FurMeet also unregisters the old worker for this repository scope. If an old tab still displays WayPoint, close it and reopen the site online. GitHub Pages should publish main / (root).
